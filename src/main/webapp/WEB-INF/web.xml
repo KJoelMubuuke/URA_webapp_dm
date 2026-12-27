@@ -8,8 +8,19 @@
     <!-- PrimeFaces Theme -->
     <context-param>
         <param-name>primefaces.THEME</param-name>
-        <param-value>lara-dark-blue</param-value>
+        <param-value>arya</param-value>
     </context-param>
+
+    <!-- Keep form state in the page so a restart does not invalidate every open form. -->
+    <context-param>
+        <param-name>jakarta.faces.STATE_SAVING_METHOD</param-name>
+        <param-value>client</param-value>
+    </context-param>
+
+    <!-- Boot CDI (Weld), which Tomcat does not provide itself. -->
+    <listener>
+        <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
+    </listener>
 
     <!-- JSF Faces Servlet -->
     <servlet>
@@ -26,6 +37,12 @@
     <session-config>
         <session-timeout>30</session-timeout>
     </session-config>
+
+    <!-- Present an actionable page instead of a raw HTTP 500 for a stale form. -->
+    <error-page>
+        <exception-type>jakarta.faces.application.ViewExpiredException</exception-type>
+        <location>/view-expired.xhtml</location>
+    </error-page>
 
     <welcome-file-list>
         <welcome-file>login.xhtml</welcome-file>

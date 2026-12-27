@@ -21,7 +21,7 @@ public class RegisterBean {
     private final TaxpayerService taxpayerService = new TaxpayerService();
 
     public String register() {
-        if (!password.equals(confirmPassword)) {
+        if (password == null || !password.equals(confirmPassword)) {
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error", "Passwords do not match"));
             return null;

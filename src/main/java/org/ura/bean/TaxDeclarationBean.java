@@ -1,6 +1,6 @@
 package org.ura.bean;
 
-import jakarta.enterprise.context.ViewScoped;
+import jakarta.faces.view.ViewScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
@@ -28,6 +28,9 @@ public class TaxDeclarationBean implements Serializable {
 
     public String declare() {
         try {
+            if (!sessionBean.isTaxpayer()) {
+                throw new SecurityException("Please sign in as a taxpayer before submitting a declaration");
+            }
             taxService.declare(sessionBean.getLoggedInUser(), taxType, period, declaredAmount);
             FacesContext.getCurrentInstance().addMessage(null,
                     new FacesMessage(FacesMessage.SEVERITY_INFO, "Submitted", "Tax declaration submitted for review."));

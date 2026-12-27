@@ -1,7 +1,7 @@
 package org.ura.bean;
 
 import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.ViewScoped;
+import jakarta.faces.view.ViewScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
@@ -14,6 +14,7 @@ import org.ura.service.PaymentService;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Collections;
 import java.util.stream.Collectors;
 
 @Named
@@ -33,6 +34,10 @@ public class PaymentBean implements Serializable {
 
     @PostConstruct
     public void init() {
+        if (!sessionBean.isTaxpayer()) {
+            payableTaxes = Collections.emptyList();
+            return;
+        }
         payableTaxes = taxDAO.findByTaxpayerId(sessionBean.getLoggedInUser().getId())
                 .stream()
                 .filter(t -> t.getStatus() == Tax.Status.ASSESSED || t.getStatus() == Tax.Status.PARTIALLY_PAID)
@@ -41,7 +46,13 @@ public class PaymentBean implements Serializable {
 
     public String pay() {
         try {
+            if (!sessionBean.isTaxpayer()) {
+                throw new SecurityException("Please sign in as a taxpayer before making a payment");
+            }
             Tax tax = taxDAO.findById(selectedTaxId);
+            if (tax == null || !tax.getTaxpayer().getId().equals(sessionBean.getLoggedInUser().getId())) {
+                throw new IllegalArgumentException("The selected tax record is not available");
+            }
             paymentService.processPayment(tax, sessionBean.getLoggedInUser(), amount, method);
             return "/taxpayer/dashboard.xhtml?faces-redirect=true";
         } catch (Exception e) {

@@ -1,7 +1,7 @@
 package org.ura.bean;
 
 import jakarta.annotation.PostConstruct;
-import jakarta.enterprise.context.ViewScoped;
+import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import org.ura.dao.TaxDAO;
@@ -23,6 +23,10 @@ public class TaxpayerDashboardBean implements Serializable {
 
     @PostConstruct
     public void init() {
+        if (!sessionBean.isTaxpayer()) {
+            myTaxes = List.of();
+            return;
+        }
         myTaxes = taxDAO.findByTaxpayerId(sessionBean.getLoggedInUser().getId());
     }
 
