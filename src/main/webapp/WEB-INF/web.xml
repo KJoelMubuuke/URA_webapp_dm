@@ -36,6 +36,11 @@
     <!-- Session timeout: 30 minutes -->
     <session-config>
         <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+        <!-- Cookies only, so a session ID never appears in a URL. -->
+        <tracking-mode>COOKIE</tracking-mode>
     </session-config>
 
     <!-- Present an actionable page instead of a raw HTTP 500 for a stale form. -->
