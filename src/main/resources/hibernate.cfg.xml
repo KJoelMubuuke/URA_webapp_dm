@@ -5,19 +5,18 @@
 <hibernate-configuration>
     <session-factory>
         <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/ura_tax_db</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/ura_tax_db?createDatabaseIfNotExist=true</property>
         <property name="hibernate.connection.username">root</property>
-        <property name="hibernate.connection.password">light</property>
         <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
-        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.show_sql">false</property>
         <property name="hibernate.format_sql">true</property>
         <property name="hibernate.hbm2ddl.auto">update</property>
 
         <!-- All mapped entities -->
-        <mapping class="org.ura.entity.Taxpayer"/>
-        <mapping class="org.ura.entity.Tax"/>
-        <mapping class="org.ura.entity.Payment"/>
-        <mapping class="org.ura.entity.TaxClearance"/>
-        <mapping class="org.ura.entity.AuditLog"/>
+        <mapping class="org.ura.domain.model.Taxpayer"/>
+        <mapping class="org.ura.domain.model.Tax"/>
+        <mapping class="org.ura.domain.model.Payment"/>
+        <mapping class="org.ura.domain.model.TaxClearance"/>
+        <mapping class="org.ura.domain.model.AuditLog"/>
     </session-factory>
 </hibernate-configuration>

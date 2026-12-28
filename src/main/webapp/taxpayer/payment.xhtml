@@ -8,9 +8,9 @@
 <ui:composition template="/WEB-INF/template.xhtml">
 
     <ui:define name="nav">
-        <a href="/URA_Tax/taxpayer/dashboard.xhtml">Dashboard</a>
-        <a href="/URA_Tax/taxpayer/declare.xhtml">New Declaration</a>
-        <a href="/URA_Tax/taxpayer/payment.xhtml" class="active">Make Payment</a>
+        <a href="#{request.contextPath}/taxpayer/dashboard.xhtml">Dashboard</a>
+        <a href="#{request.contextPath}/taxpayer/declare.xhtml">New Declaration</a>
+        <a href="#{request.contextPath}/taxpayer/payment.xhtml" class="active">Make Payment</a>
     </ui:define>
 
     <ui:define name="content">
